@@ -30,4 +30,10 @@ Tampermonkey 用のユーザースクリプト [notion-link-visibility.user.js](
 
 [Install / View](./bookmarklets/unlock.js)
 
+### URL CleanCopy
+
+表示中のページのURLから、「?」以降のパラメーターと「#」以降を取り除いて、クリップボードにコピーします。YouTube の動画ページでは、動画を指定する `v=` だけを残します。
+
+[Install / View](./bookmarklets/url-clean-copy.js)
+
 
