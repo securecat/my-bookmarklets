@@ -81,7 +81,7 @@ function renderCard(bookmarklet) {
           <button type="button" class="copy-button" data-code="${escapeHtml(bookmarklet.href)}">
             コードをコピー
           </button>
-          <span class="card__status" role="status" aria-live="polite"></span>
+          <span class="card__status" role="status"></span>
         </div>
         <p class="card__source"><a href="./${encodeURIComponent(bookmarklet.file)}">ソースを見る</a></p>
       </article>
