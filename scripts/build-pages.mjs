@@ -47,8 +47,14 @@ function parseBookmarklet(fileName, raw) {
     version: meta.version || '',
     author: meta.author || '',
     updated: meta.updated || '',
-    href: 'javascript:' + code,
+    href: 'javascript:' + toUrlBody(code),
   };
+}
+
+// href は正しい URL でなければならないので、URL に使えない文字（空白・日本語・「"」「{」「|」など）と
+// 「%」「#」をパーセントエンコードする。javascript: URL は実行前にデコードされるので、動作は変わらない
+function toUrlBody(code) {
+  return encodeURI(code).replace(/#/g, '%23');
 }
 
 function escapeHtml(value) {
@@ -75,7 +81,7 @@ function renderCard(bookmarklet) {
         <p class="card__description">${escapeHtml(bookmarklet.description)}</p>
         ${metaLine}
         <div class="card__actions">
-          <a class="drag-link" href="${escapeHtml(bookmarklet.href)}" data-code="${escapeHtml(bookmarklet.href)}">
+          <a class="drag-link" href="${escapeHtml(bookmarklet.href)}">
             ${escapeHtml(bookmarklet.name)}
           </a>
           <button type="button" class="copy-button" data-code="${escapeHtml(bookmarklet.href)}">
@@ -83,7 +89,7 @@ function renderCard(bookmarklet) {
           </button>
           <span class="card__status" role="status"></span>
         </div>
-        <p class="card__source"><a href="./${encodeURIComponent(bookmarklet.file)}">ソースを見る</a></p>
+        <p class="card__source"><a href="./${encodeURIComponent(bookmarklet.file)}">${escapeHtml(bookmarklet.name)} のソースを見る</a></p>
       </article>
     </li>`;
 }
@@ -108,7 +114,7 @@ function renderPage(bookmarklets) {
     --button-bg: #f0f0f0;
     --button-border: #4b4b4b;
     --focus-ring: #0645ad;
-    --status-success: #197a4b;
+    --status-success: #15603a;
     --on-primary: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
@@ -275,7 +281,7 @@ ${cards}
   document.querySelectorAll('.drag-link').forEach(function (link) {
     link.addEventListener('click', function (event) {
       event.preventDefault();
-      alert('このリンクはブックマークバーへドラッグして登録してください。クリックでは実行されません。');
+      alert('このリンクは、ブックマークバーへドラッグして登録するためのものです。クリックしても実行されません。ドラッグできない場合は「コードをコピー」ボタンを使ってください。');
     });
   });
 
@@ -284,6 +290,10 @@ ${cards}
       clearStatuses();
       var code = button.getAttribute('data-code');
       var status = button.closest('.card').querySelector('.card__status');
+      if (!navigator.clipboard) {
+        status.textContent = 'コピーに失敗しました。このブラウザはクリップボードへの書き込みに対応していません。';
+        return;
+      }
       navigator.clipboard.writeText(code).then(function () {
         status.textContent = 'コードをコピーしました。';
         status.classList.add('card__status--success');
