@@ -1,6 +1,6 @@
 # アクセシビリティ
 
-最終更新：2026-11-17
+最終更新：2026-12-08
 
 ## 優先事項と目標
 
@@ -16,9 +16,8 @@
 
 ## 対応している環境
 
-- ブラウザ：Google Chrome、Microsoft Edge で動作を確認済み。Firefox、Safari では、まだ試していません
-- OS：Windows で動作を確認済み。macOS などほかの OS では、まだ試していません
-- スクリーンリーダー：まだ試していません
+- ブラウザ：Google Chrome、Microsoft Edge で動作を確認済み
+- OS：Windows で動作を確認済み
 
 ## 既知の制限
 
